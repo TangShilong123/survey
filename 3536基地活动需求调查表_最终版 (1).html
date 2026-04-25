@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3536国防教育基地 · 活动需求调查表</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f0f2f5;min-height:100vh;padding:24px 16px 48px}
+.wrap{max-width:680px;margin:0 auto}
+
+.header{background:#1b2e45;padding:28px 28px 24px;border-radius:14px 14px 0 0;display:flex;align-items:center;gap:16px}
+.logo{width:52px;height:52px;background:rgba(255,255,255,0.12);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.header h1{font-size:18px;font-weight:600;color:#fff;line-height:1.4}
+.header p{font-size:13px;color:rgba(255,255,255,0.6);margin-top:4px}
+
+.card{background:#fff;border-left:1px solid #e8eaed;border-right:1px solid #e8eaed;border-bottom:1px solid #e8eaed}
+.card:last-of-type{border-radius:0 0 14px 14px}
+
+.sec{padding:22px 28px;border-bottom:1px solid #f0f2f5}
+.sec:last-of-type{border-bottom:none}
+.sec-label{font-size:11px;font-weight:600;color:#1b2e45;text-transform:uppercase;letter-spacing:.08em;margin-bottom:18px;display:flex;align-items:center;gap:7px}
+.dot{width:5px;height:5px;border-radius:50%;background:#1b2e45;flex-shrink:0}
+
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.lbl{display:block;font-size:14px;font-weight:500;color:#1a1a1a;margin-bottom:6px}
+.req{color:#c0392b;margin-left:2px}
+.hint{font-size:12px;color:#888;margin-bottom:6px}
+
+input[type=text],input[type=number],input[type=date],input[type=tel],input[type=email],select,textarea{
+  width:100%;padding:9px 13px;font-size:14px;border:1px solid #dde1e7;border-radius:8px;
+  background:#fff;color:#1a1a1a;font-family:inherit;outline:none;transition:border-color .15s,box-shadow .15s;
+  -webkit-appearance:none;appearance:none
+}
+input:focus,select:focus,textarea:focus{border-color:#1b2e45;box-shadow:0 0 0 3px rgba(27,46,69,.08)}
+textarea{min-height:76px;resize:vertical;line-height:1.6}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23666' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:480px){.two,.three{grid-template-columns:1fr}}
+
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;padding:6px 15px;border:1px solid #dde1e7;border-radius:20px;cursor:pointer;font-size:13.5px;color:#333;background:#fff;transition:all .15s;user-select:none;line-height:1.4}
+.pill:hover{border-color:#1b2e45;color:#1b2e45}
+.pill.on{background:#1b2e45;border-color:#1b2e45;color:#fff}
+.pill input{display:none}
+
+.toggle{display:flex;gap:10px;margin-bottom:10px}
+.tbox{flex:1;padding:10px;border:1px solid #dde1e7;border-radius:8px;cursor:pointer;text-align:center;font-size:14px;color:#333;background:#fff;transition:all .15s;font-family:inherit}
+.tbox:hover{border-color:#1b2e45}
+.tbox.on{background:#1b2e45;color:#fff;border-color:#1b2e45}
+
+.err{font-size:12px;color:#c0392b;margin-top:5px;display:none}
+.err.show{display:block}
+
+.foot{padding:22px 28px;background:#f7f8fa;border-top:1px solid #f0f2f5;border-radius:0 0 14px 14px}
+.sbtn{width:100%;padding:13px;background:#1b2e45;color:#fff;border:none;border-radius:9px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s;letter-spacing:.02em}
+.sbtn:hover{background:#2c4a6e}
+.sbtn:disabled{background:#aaa;cursor:not-allowed}
+
+.ok{display:none;text-align:center;padding:32px 20px;background:#fff}
+.ok-icon{font-size:48px;margin-bottom:12px}
+.ok h2{font-size:20px;font-weight:600;color:#1b2e45;margin-bottom:8px}
+.ok p{font-size:14px;color:#666;line-height:1.7}
+
+.notice{background:#fffbe6;border:1px solid #ffe58f;border-radius:8px;padding:10px 14px;font-size:13px;color:#7d5a00;margin-bottom:16px;line-height:1.6}
+.notice strong{color:#5a3e00}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="header">
+  <div class="logo">★</div>
+  <div>
+    <h1>3536国防教育基地<br>活动需求调查表</h1>
+    <p>请填写以下信息，我们将尽快为您制定专属活动方案</p>
+  </div>
+</div>
+
+<div class="card" id="form-body">
+
+  <!-- 联系信息 -->
+  <div class="sec">
+    <div class="sec-label"><span class="dot"></span>对接联系人信息</div>
+    <div class="two">
+      <div class="field">
+        <label class="lbl">联系人姓名<span class="req">*</span></label>
+        <input type="text" id="f-name" placeholder="请输入姓名">
+        <div class="err" id="e-name">请填写联系人姓名</div>
+      </div>
+      <div class="field">
+        <label class="lbl">联系电话<span class="req">*</span></label>
+        <input type="tel" id="f-phone" placeholder="请输入手机号码">
+        <div class="err" id="e-phone">请填写联系电话</div>
+      </div>
+    </div>
+    <div class="two">
+      <div class="field">
+        <label class="lbl">职位 / 部门</label>
+        <input type="text" id="f-dept" placeholder="例：人事部、行政组">
+      </div>
+      <div class="field">
+        <label class="lbl">微信号</label>
+        <input type="text" id="f-wechat" placeholder="方便发送活动方案">
+      </div>
+    </div>
+  </div>
+
+  <!-- 单位信息 -->
+  <div class="sec">
+    <div class="sec-label"><span class="dot"></span>活动单位信息</div>
+    <div class="field">
+      <label class="lbl">活动单位全称<span class="req">*</span></label>
+      <input type="text" id="f-org" placeholder="请填写单位 / 企业 / 学校全称">
+      <div class="err" id="e-org">请填写活动单位名称</div>
+    </div>
+    <div class="two">
+      <div class="field">
+        <label class="lbl">单位性质</label>
+        <select id="f-orgtype">
+          <option value="">请选择</option>
+          <option>企业 / 公司</option>
+          <option>政府机关 / 事业单位</option>
+          <option>学校 / 教育机构</option>
+          <option>社会团体 / 协会</option>
+          <option>其他</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="lbl">出发地点</label>
+        <input type="text" id="f-from" placeholder="例：广州市天河区">
+      </div>
+    </div>
+  </div>
+
+  <!-- 活动时间 -->
+  <div class="sec">
+    <div class="sec-label"><span class="dot"></span>活动时间安排</div>
+    <div class="two">
+      <div class="field">
+        <label class="lbl">预计活动日期<span class="req">*</span></label>
+        <input type="date" id="f-date">
+        <div class="err" id="e-date">请选择活动日期</div>
+      </div>
+      <div class="field">
+        <label class="lbl">活动时长<span class="req">*</span></label>
+        <select id="f-duration">
+          <option value="">请选择</option>
+          <option>半天（上午或下午）</option>
+          <option>全天（约8小时）</option>
+          <option>2天1夜</option>
+          <option>3天2夜</option>
+          <option>其他（请在备注说明）</option>
+        </select>
+        <div class="err" id="e-duration">请选择活动时长</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="lbl">日期灵活性</label>
+      <div class="pills" id="p-flex">
+        <label class="pill"><input type="radio" name="flex" value="日期固定，无法更改">日期固定</label>
+        <label class="pill"><input type="radio" name="flex" value="可前后1-2天调整">可小范围调整（±1-2天）</label>
+        <label class="pill"><input type="radio" name="flex" value="日期较灵活">日期较灵活</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 参与人员 -->
+  <div class="sec">
+    <div class="sec-label"><span class="dot"></span>参与人员信息</div>
+    <div class="three">
+      <div class="field">
+        <label class="lbl">参与总人数<span class="req">*</span></label>
+        <input type="number" id="f-total" placeholder="例：80" min="1">
+        <div class="err" id="e-total">请填写参与人数</div>
+      </div>
+      <div class="field">
+        <label class="lbl">学员 / 员工人数</label>
+        <input type="number" id="f-mem" placeholder="例：70" min="0">
+      </div>
+      <div class="field">
+        <label class="lbl">带队 / 领导人数</label>
+        <input type="number" id="f-lead" placeholder="例：10" min="0">
+      </div>
+    </div>
+    <div class="field">
+      <label class="lbl">主要年龄段<span class="req">*</span></label>
+      <div class="pills" id="p-age">
+        <label class="pill"><input type="checkbox" value="6岁以下（幼儿）">6岁以下（幼儿）</label>
+        <label class="pill"><input type="checkbox" value="小学生（7-12岁）">小学生（7-12岁）</label>
+        <label class="pill"><input type="checkbox" value="初中生（13-15岁）">初中生（13-15岁）</label>
+        <label class="pill"><input type="checkbox" value="高中生（16-18岁）">高中生（16-18岁）</label>
+        <label class="pill"><input type="checkbox" value="大学生">大学生</label>
+        <label class="pill"><input type="checkbox" value="成人（18-45岁）">成人（18-45岁）</label>
+        <label class="pill"><input type="checkbox" value="中老年（45岁以上）">中老年（45岁以上）</label>
+        <label class="pill"><input type="checkbox" value="亲子混龄">亲子混龄</label>
+      </div>
+      <div class="err" id="e-age">请至少选择一个年龄段</div>
+    </div>
+  </div>
+
+  <!-- 活动项目 -->
+  <div class="sec">
+    <div class="sec-label"><span class="dot"></span>活动项目需求</div>
+    <div class="field">
+      <label class="lbl">感兴趣的活动类型<span class="req">*</span>（可多选）</label>
+      <div class="pills" id="p-type">
+        <label class="pill"><input type="checkbox" value="趣味运动会">趣味运动会</label>
+        <label class="pill"><input type="checkbox" value="团队拓展训练">团队拓展训练</label>
+        <label class="pill"><input type="checkbox" value="国防军事体验">国防军事体验</label>
+        <label class="pill"><input type="checkbox" value="定向越野">定向越野</label>
+        <label class="pill"><input type="checkbox" value="CS/模拟战术对抗">CS / 模拟战术对抗</label>
+        <label class="pill"><input type="checkbox" value="急救技能培训">急救技能培训</label>
+        <label class="pill"><input type="checkbox" value="爱国主义教育参观">爱国主义教育参观</label>
+        <label class="pill"><input type="checkbox" value="野外生存体验">野外生存体验</label>
+        <label class="pill"><input type="checkbox" value="结营颁奖仪式">结营颁奖仪式</label>
+        <label class="pill"><input type="checkbox" value="其他（见备注）">其他（见备注）</label>
+      </div>
+      <div class="err" id="e-type">请至少选择一项活动类型</div>
+    </div>
+    <div class="field">
+      <label class="lbl">活动主要目的</label>
+      <div class="pills" id="p-goal">
+        <label class="pill"><input type="radio" name="goal" value="增进团队凝聚力">增进团队凝聚力</label>
+        <label class="pill"><input type="radio" name="goal" value="放松娱乐为主">放松娱乐为主</label>
+        <label class="pill"><input type="radio" name="goal" value="爱国教育/素质拓展">爱国教育 / 素质拓展</label>
+        <label class="pill"><input type="radio" name="goal" value="技能培训学习">技能培训学习</label>
+        <label class="pill"><input type="radio" name="goal" value="综合（以上皆有）">综合（以上皆有）</label>
+      </div>
+    </div>
+    <div class="field">
+      <label class="lbl">是否需要摄影 / 摄像服务？</label>
+      <div class="pills" id="p-photo">
+        <label class="pill"><input type="radio" name="photo" value="需要，请基地安排">需要，请基地安排</label>
+        <label class="pill"><input type="radio" name="photo" value="自带摄影人员">自带摄影人员</label>
+        <label class="pill"><input type="radio" name="photo" value="不需要">不需要</label>
+      </div>
+    </div>
+    <div class="field">
+      <label class="lbl">特殊项目要求或说明</label>
+      <textarea id="f-special" placeholder="例：需要安排开幕式、特定对抗项目、颁奖环节等，请详细说明"></textarea>
+    </div>
+  </div>
+
+  <!-- 费用预算 -->
+  <div class="sec">
+    <div class="sec-label"><span class="dot"></span>费用预算</div>
+    <div class="field">
+      <label class="lbl">人均预算（元 / 人）<span class="req">*</span></label>
+      <div class="pills" id="p-budget">
+        <label class="pill"><input type="radio" name="budget" value="200元以下">200元以下</label>
+        <label class="pill"><input type="radio" name="budget" value="200-400元">200-400元</label>
+        <label class="pill"><input type="radio" name="budget" value="400-600元">400-600元</label>
+        <label class="pill"><input type="radio" name="budget" value="600-1000元">600-1000元</label>
+        <label class="pill"><input type="radio" name="budget" value="1000元以上">1000元以上</label>
+        <label class="pill"><input type="radio" name="budget" value="待沟通确认">待沟通确认</label>
+      </div>
+      <div class="err" id="e-budget">请选择预算范围</div>
+    </div>
+    <div class="field">
+      <label class="lbl">是否需要大巴车接送？</label>
+      <div class="pills" id="p-bus">
+        <label class="pill"><input type="radio" name="bus" value="需要，请基地协助安排">需要，请基地协助安排</label>
+        <label class="pill"><input type="radio" name="bus" value="自行安排交通">自行安排交通</label>
+        <label class="pill"><input type="radio" name="bus" value="待确认">待确认</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 用餐 -->
+  <div class="sec">
+    <div class="sec-label"><span class="dot"></span>用餐安排</div>
+    <div class="field">
+      <label class="lbl">是否需要基地提供餐饮？<span class="req">*</span></label>
+      <div class="toggle">
+        <div class="tbox" id="tb-y" onclick="setDining(true)">需要用餐</div>
+        <div class="tbox" id="tb-n" onclick="setDining(false)">不需要，自行解决</div>
+      </div>
+      <input type="hidden" id="f-dining">
+      <div class="err" id="e-dining">请选择是否需要用餐</div>
+    </div>
+    <div id="d-detail" style="display:none">
+      <div class="two">
+        <div class="field">
+          <label class="lbl">人均餐标（元 / 人 / 天）</label>
+          <input type="number" id="f-mealcost" placeholder="例：60" min="0">
+        </div>
+        <div class="field">
+          <label class="lbl">每天用餐次数</label>
+          <select id="f-mealtimes">
+            <option value="">请选择</option>
+            <option>1餐（午餐）</option>
+            <option>2餐（早+午 或 午+晚）</option>
+            <option>3餐（早+午+晚）</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl">饮食特殊要求</label>
+        <textarea id="f-mealreq" placeholder="例：清真餐、素食需求、食物过敏情况等" style="min-height:60px"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- 其他 -->
+  <div class="sec">
+    <div class="sec-label"><span class="dot"></span>其他说明</div>
+    <div class="field">
+      <label class="lbl">其他备注或特殊需求</label>
+      <textarea id="f-note" placeholder="例：有媒体随行、需提前踩点、有行动不便人员、对场地布置有特殊要求等"></textarea>
+    </div>
+    <div class="field">
+      <label class="lbl">您是如何了解到我们基地的？</label>
+      <div class="pills" id="p-src">
+        <label class="pill"><input type="radio" name="src" value="朋友/同事推荐">朋友 / 同事推荐</label>
+        <label class="pill"><input type="radio" name="src" value="网络搜索">网络搜索</label>
+        <label class="pill"><input type="radio" name="src" value="曾来过">曾来过</label>
+        <label class="pill"><input type="radio" name="src" value="业务人员介绍">业务人员介绍</label>
+        <label class="pill"><input type="radio" name="src" value="其他">其他</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <button class="sbtn" id="sub-btn" onclick="doSubmit()">提交需求 →</button>
+  </div>
+</div>
+
+<!-- 成功页 -->
+<div class="card" id="ok-page" style="display:none;border-radius:0 0 14px 14px">
+  <div style="padding:28px">
+    <div style="text-align:center;margin-bottom:20px">
+      <div style="font-size:42px;margin-bottom:10px">✅</div>
+      <h2 style="font-size:18px;font-weight:600;color:#1b2e45;margin-bottom:8px">填写完成！</h2>
+      <p style="font-size:14px;color:#666;line-height:1.8">请点击下方按钮复制内容<br>然后 <strong>粘贴发送到微信群</strong>，我们收到后会尽快联系您 😊</p>
+    </div>
+    <div style="background:#f7f8fa;border:1px solid #e0e3e8;border-radius:10px;padding:16px 18px;margin-bottom:14px">
+      <div style="font-size:11px;color:#aaa;margin-bottom:10px;letter-spacing:.05em;text-align:center">— 以下是您的需求内容 —</div>
+      <pre id="result-text" style="font-size:13px;line-height:2;color:#1a1a1a;white-space:pre-wrap;word-break:break-all;font-family:'PingFang SC','Microsoft YaHei',sans-serif;margin:0"></pre>
+    </div>
+    <button onclick="copyText()" id="copy-btn" style="width:100%;padding:14px;background:#1b2e45;color:#fff;border:none;border-radius:9px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;margin-bottom:10px;transition:all .2s">
+      📋 一键复制 · 去微信群粘贴发送
+    </button>
+    <div id="copy-tip" style="text-align:center;font-size:13px;color:#27ae60;display:none;margin-bottom:12px;font-weight:500">
+      ✓ 已复制！打开微信群，长按输入框粘贴后发送即可
+    </div>
+    <button onclick="location.reload()" style="width:100%;padding:11px;background:#fff;color:#888;border:1px solid #dde1e7;border-radius:9px;font-size:13.5px;cursor:pointer;font-family:inherit">
+      重新填写
+    </button>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function initPills(id, multi) {
+  var g = document.getElementById(id);
+  if (!g) return;
+  g.querySelectorAll('.pill').forEach(function(p) {
+    p.addEventListener('click', function() {
+      if (!multi) g.querySelectorAll('.pill').forEach(function(x){x.classList.remove('on')});
+      this.classList.toggle('on');
+      var inp = this.querySelector('input');
+      if (inp) inp.checked = this.classList.contains('on');
+    });
+  });
+}
+['p-flex','p-goal','p-photo','p-budget','p-bus','p-src'].forEach(function(id){initPills(id,false)});
+['p-age','p-type'].forEach(function(id){initPills(id,true)});
+
+function setDining(yes) {
+  document.getElementById('f-dining').value = yes ? '需要' : '不需要';
+  document.getElementById('tb-y').classList.toggle('on', yes);
+  document.getElementById('tb-n').classList.toggle('on', !yes);
+  document.getElementById('d-detail').style.display = yes ? 'block' : 'none';
+  document.getElementById('e-dining').classList.remove('show');
+}
+
+function val(id){ return document.getElementById(id).value.trim(); }
+function radio(name){ var el=document.querySelector('input[name="'+name+'"]:checked'); return el?el.value:''; }
+function checked(id){ return Array.from(document.getElementById(id).querySelectorAll('input:checked')).map(function(i){return i.value}); }
+function showErr(id, show){ document.getElementById(id).classList.toggle('show', show); }
+
+function doSubmit() {
+  var ok = true;
+  var req = [['f-name','e-name'],['f-phone','e-phone'],['f-org','e-org'],['f-date','e-date']];
+  req.forEach(function(r){ var v=val(r[0]); showErr(r[1],!v); if(!v) ok=false; });
+
+  var dur = val('f-duration'); showErr('e-duration',!dur); if(!dur) ok=false;
+  var total = val('f-total'); showErr('e-total',!total); if(!total) ok=false;
+  var ages = checked('p-age'); showErr('e-age',!ages.length); if(!ages.length) ok=false;
+  var types = checked('p-type'); showErr('e-type',!types.length); if(!types.length) ok=false;
+  var budget = radio('budget'); showErr('e-budget',!budget); if(!budget) ok=false;
+  var dining = val('f-dining'); showErr('e-dining',!dining); if(!dining) ok=false;
+
+  if (!ok) { document.querySelector('.err.show').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+
+  var fields = [
+    ['联系人', val('f-name')],
+    ['联系电话', val('f-phone')],
+    ['职位/部门', val('f-dept')],
+    ['微信号', val('f-wechat')],
+    ['活动单位', val('f-org')],
+    ['单位性质', val('f-orgtype')],
+    ['出发地点', val('f-from')],
+    ['活动日期', val('f-date')],
+    ['活动时长', dur],
+    ['日期灵活性', radio('flex')],
+    ['参与总人数', total ? total+'人' : ''],
+    ['学员/员工人数', val('f-mem') ? val('f-mem')+'人' : ''],
+    ['带队/领导人数', val('f-lead') ? val('f-lead')+'人' : ''],
+    ['年龄段', ages.join('、')],
+    ['活动类型', types.join('、')],
+    ['活动主要目的', radio('goal')],
+    ['摄影摄像需求', radio('photo')],
+    ['特殊项目要求', val('f-special')],
+    ['人均预算', budget],
+    ['大巴车需求', radio('bus')],
+    ['是否用餐', dining],
+    ['人均餐标', val('f-mealcost') ? val('f-mealcost')+'元/人/天' : ''],
+    ['用餐次数', val('f-mealtimes')],
+    ['饮食要求', val('f-mealreq')],
+    ['其他备注', val('f-note')],
+    ['了解渠道', radio('src')]
+  ];
+
+  var lines = ['📋 3536国防教育基地 · 活动需求登记'];
+  lines.push('提交时间：' + new Date().toLocaleString('zh-CN'));
+  lines.push('─────────────────');
+  fields.forEach(function(f){ if(f[1]) lines.push(f[0] + '：' + f[1]); });
+  lines.push('─────────────────');
+  lines.push('（客户通过需求调查表提交）');
+
+  document.getElementById('result-text').textContent = lines.join('\n');
+  document.getElementById('form-body').style.display = 'none';
+  document.getElementById('ok-page').style.display = 'block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function copyText() {
+  var text = document.getElementById('result-text').textContent;
+  var btn = document.getElementById('copy-btn');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(showCopied).catch(fallbackCopy);
+  } else { fallbackCopy(); }
+
+  function fallbackCopy() {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    try { document.execCommand('copy'); showCopied(); } catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  function showCopied() {
+    btn.textContent = '✓ 复制成功！';
+    btn.style.background = '#27ae60';
+    document.getElementById('copy-tip').style.display = 'block';
+  }
+}
+</script>
+</body>
+</html>
